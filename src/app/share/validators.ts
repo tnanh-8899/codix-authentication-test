@@ -5,8 +5,9 @@ import {
   ValidatorFn,
 } from '@angular/forms';
 import { AuthService } from '../services/auth.service';
-import { delay, first, map, Observable, of, switchMap, take, pipe } from 'rxjs';
+import { delay, first, map, Observable, of, take } from 'rxjs';
 import { User } from '../models/user.model';
+import { MockAuthService } from '../testing-mocks/mock-auth.service';
 
 /**
  * Checks if the password and confirm password fields match.
@@ -60,7 +61,7 @@ export function emailUniqueValidator(
  * Validates if the username is unique by checking with the AuthService.
  */
 export function usernameUniqueValidator(
-  authService: AuthService,
+  authService: AuthService | MockAuthService,
   isEditMode: boolean = false
 ): AsyncValidatorFn {
   return (

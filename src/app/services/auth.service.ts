@@ -14,7 +14,7 @@ export class AuthService {
   private readonly currentUserKey = 'currentUser';
   private readonly listUsersKey = 'listUsers';
 
-  constructor(private http: HttpClient) {
+  constructor() {
     const user =
       localStorage.getItem(this.currentUserKey) ||
       sessionStorage.getItem(this.currentUserKey);
@@ -30,10 +30,6 @@ export class AuthService {
     localStorage.setItem(this.listUsersKey, JSON.stringify(listUsers));
     this.setSession('dummy-token', payload, false);
     return new BehaviorSubject<boolean>(true).asObservable();
-
-    // return this.http
-    //   .post<{ user: User; token: string }>('/api/register', payload)
-    //   .pipe(tap((res) => this.setSession(res.token, res.user, false)));
   }
 
   /**
@@ -53,9 +49,6 @@ export class AuthService {
       return new BehaviorSubject<boolean>(true).asObservable();
     }
     return new BehaviorSubject<boolean>(false).asObservable();
-    // return this.http
-    //   .post<{ user: User; token: string }>('/api/login', { username, password })
-    //   .pipe(tap((res) => this.setSession(res.token, res.user, remember)));
   }
 
   /**
@@ -92,16 +85,6 @@ export class AuthService {
     sessionStorage.setItem('currentUser', JSON.stringify(updatedUser));
     this.currentUserSubject.next(updatedUser);
     return of(updatedUser);
-
-    // return this.http.put<User>('/api/user', merged).pipe(
-    //   tap((updatedUser) => {
-    //     if (localStorage.getItem('currentUser')) {
-    //       localStorage.setItem('currentUser', JSON.stringify(updatedUser));
-    //     }
-    //     sessionStorage.setItem('currentUser', JSON.stringify(updatedUser));
-    //     this.currentUserSubject.next(updatedUser);
-    //   })
-    // );
   }
 
   /**
@@ -125,9 +108,6 @@ export class AuthService {
     const listUsers: User[] = this.getListUsers();
     const exists = listUsers.some((user) => user.email === value);
     return new BehaviorSubject<boolean>(exists).asObservable();
-    // return this.http
-    //   .get<{ exists: boolean }>(`/api/check-email?email=${value}`)
-    //   .pipe(map((res) => res.exists));
   }
 
   /**
@@ -137,9 +117,6 @@ export class AuthService {
     const listUsers: User[] = this.getListUsers();
     const exists = listUsers.some((user) => user.username === value);
     return new BehaviorSubject<boolean>(exists).asObservable();
-    // return this.http
-    //   .get<{ exists: boolean }>(`/api/check-username?username=${value}`)
-    //   .pipe(map((res) => res.exists));
   }
 
   /**
