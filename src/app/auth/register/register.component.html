@@ -1,0 +1,152 @@
+<div class="container d-flex justify-content-center align-items-center vh-100">
+  <div class="card shadow-sm p-4" style="min-width: 450px">
+    <h3 class="text-center mb-4">Register</h3>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label class="form-label"
+          >Nickname <span class="text-danger">*</span></label
+        >
+        <input type="text" class="form-control" formControlName="username" />
+        <div *ngIf="registerForm.controls['username'].touched">
+          <div
+            *ngIf="registerForm.controls['username'].hasError('required')"
+            class="text-danger small"
+          >
+            Nickname is required
+          </div>
+          <div
+            *ngIf="registerForm.controls['username'].hasError('usernameTaken')"
+            class="text-danger small"
+          >
+            Nickname is already taken
+          </div>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label"
+          >Email <span class="text-danger">*</span></label
+        >
+        <input type="email" class="form-control" formControlName="email" />
+        <div *ngIf="registerForm.controls['email'].touched">
+          <div
+            *ngIf="registerForm.controls['email'].hasError('required')"
+            class="text-danger small"
+          >
+            Email is required
+          </div>
+          <div
+            *ngIf="registerForm.controls['email'].hasError('email')"
+            class="text-danger small"
+          >
+            Invalid email format
+          </div>
+          <div
+            *ngIf="registerForm.controls['email'].hasError('emailTaken')"
+            class="text-danger small"
+          >
+            Email is already taken
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"
+          >Phone <span class="text-danger">*</span></label
+        >
+        <input type="text" class="form-control" formControlName="phone" />
+        <div *ngIf="registerForm.controls['phone'].touched">
+          <div
+            *ngIf="registerForm.controls['phone'].hasError('required')"
+            class="text-danger small"
+          >
+            Phone is required
+          </div>
+          <div
+            *ngIf="registerForm.controls['phone'].hasError('pattern')"
+            class="text-danger small"
+          >
+            Phone must be numeric and 7–15 digits
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"
+          >Country <span class="text-danger">*</span></label
+        >
+        <select class="form-select" formControlName="country">
+          <option value="">-- Select Country --</option>
+          <option *ngFor="let c of countries" [value]="c.code">
+            {{ c.name }}
+          </option>
+        </select>
+        <div
+          *ngIf="
+            registerForm.controls['country'].invalid &&
+            registerForm.controls['country'].touched
+          "
+          class="text-danger small"
+        >
+          Country is required
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"
+          >Password <span class="text-danger">*</span></label
+        >
+        <input
+          type="password"
+          class="form-control"
+          formControlName="password"
+        />
+        <div *ngIf="registerForm.controls['password'].touched">
+          <div
+            *ngIf="registerForm.controls['password'].hasError('required')"
+            class="text-danger small"
+          >
+            Password is required
+          </div>
+          <div
+            *ngIf="registerForm.controls['password'].hasError('minlength')"
+            class="text-danger small"
+          >
+            Password must be at least 6 characters
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label"
+          >Confirm Password <span class="text-danger">*</span></label
+        >
+        <input
+          type="password"
+          class="form-control"
+          formControlName="confirmPassword"
+        />
+        <div *ngIf="registerForm.controls['confirmPassword'].touched">
+          <div
+            *ngIf="
+              registerForm.controls['confirmPassword'].hasError('required')
+            "
+            class="text-danger small"
+          >
+            Confirm password is required
+          </div>
+          <div
+            *ngIf="
+              registerForm.controls['confirmPassword'].hasError('mismatch')
+            "
+            class="text-danger small"
+          >
+            Passwords must match
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100">Register</button>
+    </form>
+  </div>
+</div>

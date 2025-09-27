@@ -1,0 +1,103 @@
+<div class="d-flex flex-column h-100 p-4">
+  <div class="card shadow-sm p-4 mx-auto" style="width: 80%">
+    <h3 class="text-center mb-4">User details</h3>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <!-- Nickname -->
+      <div class="row mb-3 align-items-center">
+        <label class="col-sm-3 col-form-label"
+          >Nickname<span class="text-danger">*</span></label
+        >
+        <div class="col-sm-9">
+          <input type="text" class="form-control" formControlName="username" />
+          <div *ngIf="userForm.controls['username'].touched">
+            <div
+              *ngIf="userForm.controls['username'].hasError('required')"
+              class="text-danger small"
+            >
+              Nickname is required
+            </div>
+            <div
+              *ngIf="userForm.controls['username'].hasError('usernameTaken')"
+              class="text-danger small"
+            >
+              Nickname is already taken
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="row mb-3 align-items-center">
+        <label class="col-sm-3 col-form-label">Email</label>
+        <div class="col-sm-9">
+          <input
+            type="email"
+            class="form-control"
+            formControlName="email"
+            readonly
+          />
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="row mb-3 align-items-center">
+        <label class="col-sm-3 col-form-label"
+          >Phone<span class="text-danger">*</span></label
+        >
+        <div class="col-sm-9">
+          <input type="text" class="form-control" formControlName="phone" />
+          <div *ngIf="userForm.controls['phone'].touched">
+            <div
+              *ngIf="userForm.controls['phone'].hasError('required')"
+              class="text-danger small"
+            >
+              Phone is required
+            </div>
+            <div
+              *ngIf="userForm.controls['phone'].hasError('pattern')"
+              class="text-danger small"
+            >
+              Phone must be numeric and 7–15 digits
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Country -->
+      <div class="row mb-3 align-items-center">
+        <label class="col-sm-3 col-form-label"
+          >Country<span class="text-danger">*</span></label
+        >
+        <div class="col-sm-9">
+          <select class="form-select" formControlName="country">
+            <option value="">-- Select Country --</option>
+            <option *ngFor="let c of countries" [value]="c.code">
+              {{ c.name }}
+            </option>
+          </select>
+          <div
+            *ngIf="
+              userForm.controls['country'].invalid &&
+              userForm.controls['country'].touched
+            "
+            class="text-danger small"
+          >
+            Country is required
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <button
+          type="submit"
+          class="btn btn-primary"
+          style="width: 150px"
+          [disabled]="!userForm.dirty || userForm.invalid"
+        >
+          Update
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
